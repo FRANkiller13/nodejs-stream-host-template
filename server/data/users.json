@@ -1,0 +1,16 @@
+[
+  {
+    "id": "bd0d2612-4d42-4ed5-837c-0f1f4493279b",
+    "email": "admin@admin.com",
+    "password": "admin123",
+    "sessionToken": "57658a1894074b0812ba5c37a03b3586",
+    "createdAt": "2026-12-30T02:27:41.858Z"
+  },
+  {
+    "id": "b22dcfa2-527f-4409-bd07-bf1ddac007d5",
+    "email": "user@user.gr",
+    "password": "user12345",
+    "sessionToken": "ca7eaad92b49c06ebb2157a2e4d3bde0",
+    "createdAt": "2026-12-30T02:27:59.371Z"
+  }
+]

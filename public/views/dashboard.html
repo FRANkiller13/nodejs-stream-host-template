@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — StreamHost</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">📡 <span>Stream</span>Host</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="/cart">Cart</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span style="color:var(--text-dim);font-size:15px;">@@USER_NAME@@</span>
+      <a href="/admin" class="btn btn-outline btn-sm" id="admin-link" @@ADMIN_HIDDEN@@>Admin</a>
+      <a href="/" class="btn btn-outline btn-sm">Home</a>
+      <form method="POST" action="/logout">
+        <button type="submit" class="btn btn-danger btn-sm">Logout</button>
+      </form>
+    </div>
+  </nav>
+
+  <div class="dash-wrap">
+    <h2 class="section-title">My Orders</h2>
+
+    <div id="orders-container">
+      <!-- orders injected by JS -->
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p><strong>StreamHost</strong> — Multi-Streaming Hosting &amp; Radio Server</p>
+  </footer>
+
+  <script>
+    (function () {
+      const data = JSON.parse('@@ORDERS_JSON@@');
+      const container = document.getElementById('orders-container');
+      if (!data.length) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center;padding:50px 28px;">
+            <div class="icon">📦</div>
+            <h3>No orders yet</h3>
+            <p class="desc">You can browse our plans and add them to your cart anytime.</p>
+            <a href="/#pricing" class="btn btn-primary btn-lg" style="margin-top:20px;">Browse plans</a>
+          </div>`;
+        return;
+      }
+      data.forEach((o) => {
+        const card = document.createElement('div');
+        card.className = 'order-card';
+        const date = new Date(o.createdAt).toLocaleDateString();
+        const catBadge = o.items[0] && o.items[0].category === 'streaming'
+          ? '<span class="badge streaming">Streaming</span>'
+          : '<span class="badge radio">Radio</span>';
+        const lines = o.items.map((i) => `
+          <div class="order-item">
+            <span class="name">${i.name}</span>
+            <span>
+              <span class="cat">${i.category ? i.category : ''}</span>
+              × ${i.qty} — $${i.price.toFixed(2)}
+            </span>
+          </div>`).join('');
+        card.innerHTML = `
+          <div class="top">
+            <div>
+              <h4>Order #${(o.id || '—').slice(0, 8)}</h4>
+              <div class="meta">${date} • ${catBadge}</div>
+            </div>
+            <div class="total">$${o.total.toFixed(2)}</div>
+          </div>
+          ${lines}
+        `;
+        container.appendChild(card);
+      });
+    })();
+  </script>
+</body>
+</html>

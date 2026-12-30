@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — StreamHost</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">📡 <span>Stream</span>Host</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="/admin">Admin</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span style="color:var(--text-dim);font-size:15px;">@@USER_NAME@@</span>
+      <form method="POST" action="/logout">
+        <button type="submit" class="btn btn-danger btn-sm">Logout</button>
+      </form>
+    </div>
+  </nav>
+
+  <div class="admin-wrap">
+    <h2 class="section-title">Admin Panel</h2>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="num" id="stat-orders">@@ORDERS_COUNT@@</div>
+        <div class="lbl">Orders</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="stat-users">@@USERS_COUNT@@</div>
+        <div class="lbl">Users</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="stat-revenue">$@@REVENUE@@</div>
+        <div class="lbl">Revenue</div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:18px;">Recent Orders</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>User</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="orders-table"></tbody>
+    </table>
+
+    <h3 style="margin:40px 0 18px;">Registered Users</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Registered</th>
+          <th>Orders</th>
+        </tr>
+      </thead>
+      <tbody id="users-table"></tbody>
+    </table>
+  </div>
+
+  <footer class="footer">
+    <p><strong>StreamHost</strong> — Multi-Streaming Hosting &amp; Radio Server</p>
+  </footer>
+
+  <script>
+    const orders = JSON.parse('@@ORDERS_JSON@@');
+    const users = JSON.parse('@@USERS_JSON@@');
+    const ordersBody = document.getElementById('orders-table');
+    const usersBody = document.getElementById('users-table');
+
+    if (!orders.length) {
+      ordersBody.innerHTML = '<tr><td colspan="6">No orders yet</td></tr>';
+    } else {
+      orders.forEach((o) => {
+        ordersBody.innerHTML += `
+          <tr>
+            <td>#${(o.id || '').slice(0, 8)}</td>
+            <td>${o.email || ''}</td>
+            <td>${o.items.map((i) => i.name + ' ×' + i.qty).join(' • ')}</td>
+            <td>$${o.total.toFixed(2)}</td>
+            <td><span class="badge paid">${o.status}</span></td>
+            <td>${new Date(o.createdAt).toLocaleDateString()}</td>
+          </tr>`;
+      });
+    }
+
+    if (!users.length) {
+      usersBody.innerHTML = '<tr><td colspan="3">No users registered</td></tr>';
+    } else {
+      // Build order count per user
+      const orderCount = {};
+      orders.forEach((o) => {
+        orderCount[o.userId] = (orderCount[o.userId] || 0) + 1;
+      });
+      users.forEach((u) => {
+        usersBody.innerHTML += `
+          <tr>
+            <td>${u.email}</td>
+            <td>${new Date(u.createdAt).toLocaleDateString()}</td>
+            <td>${orderCount[u.id] || 0}</td>
+          </tr>`;
+      });
+    }
+  </script>
+</body>
+</html>

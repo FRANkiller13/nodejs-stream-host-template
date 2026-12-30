@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — StreamHost</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">📡 <span>Stream</span>Host</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/login" class="btn btn-outline btn-sm">Log in</a>
+    </div>
+  </nav>
+
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <h2>Create an account</h2>
+      <p class="sub">Start streaming and hosting your radio today</p>
+
+      <div class="error-box" id="error-box" style="display:none;">
+        <!-- error message -->
+      </div>
+
+      <form method="POST" action="/register">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" name="password" id="password" required placeholder="Min 6 characters" />
+        </div>
+        <div class="form-group">
+          <label for="password2">Password (confirm)</label>
+          <input type="password" name="password2" id="password2" required placeholder="Min 6 characters" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Create account</button>
+      </form>
+
+      <p class="auth-alt">
+        Already have an account? <a href="/login">Log in</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const url = new URL(window.location.href);
+      const err = url.searchParams.get('error');
+      const box = document.getElementById('error-box');
+      if (err) {
+        box.textContent = decodeURIComponent(err);
+        box.style.display = 'block';
+      }
+
+      const form = document.querySelector('form');
+      form.addEventListener('submit', function (e) {
+        const p1 = document.getElementById('password').value;
+        const p2 = document.getElementById('password2').value;
+        if (p1 !== p2) {
+          e.preventDefault();
+          box.textContent = 'Passwords do not match.';
+          box.style.display = 'block';
+          return;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — StreamHost</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">📡 <span>Stream</span>Host</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="/register" class="btn btn-outline btn-sm">Register</a>
+    </div>
+  </nav>
+
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <h2>Welcome back</h2>
+      <p class="sub">Log in to your StreamHost account</p>
+
+      <div class="error-box" id="error-box" style="display:none;">
+        <!-- error message -->
+      </div>
+
+      <form method="POST" action="/login">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" name="password" id="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Log in</button>
+      </form>
+
+      <p class="auth-alt">
+        Don't have an account? <a href="/register">Register</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const url = new URL(window.location.href);
+      const err = url.searchParams.get('error');
+      const box = document.getElementById('error-box');
+      if (err) {
+        box.textContent = decodeURIComponent(err);
+        box.style.display = 'block';
+      }
+      // CSRF note: for this demo we skip; in prod add a token.
+    })();
+  </script>
+</body>
+</html>

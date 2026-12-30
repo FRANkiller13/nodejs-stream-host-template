@@ -1,0 +1,60 @@
+[
+  {
+    "id": "2924ffbe-1ec2-476e-9c45-071d1943b36a",
+    "userId": "bd0d2612-4d42-4ed5-837c-0f1f4493279b",
+    "email": "admin@admin.com",
+    "items": [
+      {
+        "id": "stream-12",
+        "name": "Stream Hosting — 12h",
+        "category": "streaming",
+        "price": 12.99,
+        "qty": 1
+      }
+    ],
+    "total": 12.99,
+    "status": "paid",
+    "createdAt": "2026-12-30T02:31:57.775Z"
+  },
+  {
+    "id": "d6c0de7e-e7fb-43a7-874c-3c40870619ad",
+    "userId": "bd0d2612-4d42-4ed5-837c-0f1f4493279b",
+    "email": "admin@admin.com",
+    "items": [
+      {
+        "id": "radio-320",
+        "name": "Radio Server — 320k",
+        "category": "radio",
+        "price": 4.99,
+        "qty": 1
+      },
+      {
+        "id": "stream-12",
+        "name": "Stream Hosting — 12h",
+        "category": "streaming",
+        "price": 12.99,
+        "qty": 1
+      }
+    ],
+    "total": 17.98,
+    "status": "paid",
+    "createdAt": "2026-12-30T02:33:16.349Z"
+  },
+  {
+    "id": "060a1dc6-ec9b-4862-8e98-c2494847a0eb",
+    "userId": "b22dcfa2-527f-4409-bd07-bf1ddac007d5",
+    "email": "user@user.gr",
+    "items": [
+      {
+        "id": "stream-12",
+        "name": "Stream Hosting — 12h",
+        "category": "streaming",
+        "price": 12.99,
+        "qty": 1
+      }
+    ],
+    "total": 12.99,
+    "status": "paid",
+    "createdAt": "2026-12-30T02:33:37.352Z"
+  }
+]

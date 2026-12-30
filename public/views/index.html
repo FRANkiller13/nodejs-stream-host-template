@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamHost — Multi-Streaming Hosting</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">📡 <span>Stream</span>Host</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="/cart">Cart</a></li>
+      <li><a href="/dashboard">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      @@USER_NAV@@
+    </div>
+  </nav>
+
+  <section class="hero container">
+    <h1>Stream <span class="grad">Everywhere</span> at once</h1>
+    <p>
+      Multi-streaming to YouTube, Twitch, Trovo, Kick and Facebook + dedicated
+      radio server hosting with free chat.
+    </p>
+    <a href="#pricing" class="btn btn-primary btn-lg">Get Started</a>
+  </section>
+
+  <div class="container">
+    <div class="platform-strip">
+      <span class="platform-badge yc">▶ YouTube</span>
+      <span class="platform-badge twitch">▶ Twitch</span>
+      <span class="platform-badge trovo">▶ Trovo</span>
+      <span class="platform-badge kick">▶ Kick</span>
+      <span class="platform-badge fb">▶ Facebook</span>
+    </div>
+
+    <h2 class="section-title" id="pricing">Choose Your Plan</h2>
+    <div class="grid" id="products-grid">
+      <!-- product cards injected by JS -->
+    </div>
+
+    <h2 class="section-title" id="features">Features</h2>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="fi">🔴</div>
+        <h4>Multi-Streaming</h4>
+        <p>Go live on all major platforms simultaneously with one stream.</p>
+      </div>
+      <div class="feature">
+        <div class="fi">🎙️</div>
+        <h4>Radio Server</h4>
+        <p>Dedicated radio server with unlimited storage and 24/7 uptime.</p>
+      </div>
+      <div class="feature">
+        <div class="fi">💬</div>
+        <h4>Free Chat</h4>
+        <p>Integrated chat included free with every radio and streaming plan.</p>
+      </div>
+      <div class="feature">
+        <div class="fi">📊</div>
+        <h4>Dedicated Panel</h4>
+        <p>Manage your streams and radio server from your user panel.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p><strong>StreamHost</strong> — Multi-Streaming Hosting &amp; Radio Server</p>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
