@@ -20,4 +20,4 @@ npm start
 Running at http://localhost:3000
 ```
 
-![photo](https://raw.githubusercontent.com/FRANkiller13/testing-repo/refs/heads/main/photo.png?token=GHSAT0AAAAAAEWEKO3AS4TIBR57QKFQ6QVG2ZVN3DQ)
+![photo](https://github.com/FRANkiller13/nodejs-stream-host-template/blob/main/photo.png?raw=true)
